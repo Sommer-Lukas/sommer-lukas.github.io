@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="google-site-verification" content="5viT_o3Lq5PNJRWXzaWIwfYXOw2Q0kTwsqNvJO0sNbQ">
+<title>Lukas Sommer | Machine Learning &amp; autonomes Fahren, Nürnberg</title>
+<meta name="description" content="Dualer Informatikstudent an der TH Nürnberg und bei Nokia. Machine Learning für Testauswahl, autonomes Fahren in der Formula Student und Projekte wie Stateflow.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sommer-lukas.github.io/de/">
+<link rel="alternate" hreflang="en" href="https://sommer-lukas.github.io/">
+<link rel="alternate" hreflang="de" href="https://sommer-lukas.github.io/de/">
+<link rel="alternate" hreflang="x-default" href="https://sommer-lukas.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Lukas Sommer">
+<meta property="og:title" content="Lukas Sommer | Machine Learning &amp; autonomes Fahren, Nürnberg">
+<meta property="og:description" content="Dualer Informatikstudent an der TH Nürnberg und bei Nokia. Machine Learning für Testauswahl, autonomes Fahren in der Formula Student und Projekte wie Stateflow.">
+<meta property="og:url" content="https://sommer-lukas.github.io/de/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://sommer-lukas.github.io/assets/img/lukas-sommer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Lukas Sommer">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(/assets/fonts/barlow-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light;--bg:#FFFFFF;--border:#E3E5E9;--border-mid:#9AA3B2;--text:#1B1F26;--muted:#5A6270;--blue:#1747D1;--blue-tint:#EEF2FD;--orange:#C2540A;--card-bg:#FFFFFF;--tag-bg:#EEF0F3}
+[data-theme="dark"]{color-scheme:dark;--bg:#111317;--border:#292D35;--border-mid:#5A6474;--text:#E8EAEE;--muted:#9CA4B1;--blue:#8FAEFF;--blue-tint:#1A2033;--orange:#F59A55;--card-bg:#171A20;--tag-bg:#222630}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{font-family:'Barlow',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.6;overflow-x:clip}
+::selection{background:var(--blue);color:var(--bg)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:980px;margin:0 auto;padding-inline:1.5rem}
+
+.nav-in{display:flex;justify-content:flex-end;align-items:center;gap:.75rem;padding-top:1.25rem}
+.lang-toggle{display:flex;gap:.15rem}
+.lang-btn{font:500 .9rem 'Barlow',sans-serif;padding:.35rem .5rem;color:var(--muted);text-decoration:none}
+.lang-btn:hover{color:var(--text)}
+.lang-btn[aria-current]{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.theme-btn{display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:transparent;border:0;cursor:pointer;color:var(--muted)}
+.theme-btn:hover{color:var(--text)}
+.theme-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:2.5rem;align-items:start;padding-top:clamp(2rem,6vw,4rem)}
+h1{font-size:2.4rem;font-weight:600;line-height:1.1;margin-bottom:1rem}
+.intro p{max-width:58ch;margin-bottom:.9rem}
+.links{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-weight:500}
+.links a{padding:.25rem 0}
+.intro img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:50%}
+@media(max-width:640px){.intro{grid-template-columns:1fr;gap:1.5rem}.intro img{order:-1;width:112px}}
+
+section{padding-top:4rem}
+h2{font-size:1.35rem;font-weight:600;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.hint{font-size:.92rem;color:var(--muted);margin-top:.75rem}
+
+.card,.edu{display:grid;column-gap:1.75rem;padding:1.6rem .75rem;margin-inline:-.75rem;border-radius:6px;transition:background-color .2s,transform .2s}
+.edu{grid-template-columns:150px minmax(0,1fr)}
+.edu p{max-width:65ch;margin-top:.35rem}
+.exp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+.exp-card{display:flex;flex-direction:column;gap:1rem;padding:1.15rem;border:1px solid var(--border);border-radius:8px;transition:background-color .2s,transform .2s}
+.exp-card>div:last-child{display:flex;flex-direction:column;flex:1}
+.exp-card .role p{font-size:.96rem;line-height:1.55}
+.exp-card .stack{margin-top:auto;padding-top:1rem}
+.card{grid-template-columns:300px minmax(0,1fr);align-items:start}
+.card p{max-width:65ch}
+.exp-org{font-weight:600;line-height:1.35}
+.meta{display:block;font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.role+.role{margin-top:1.2rem}
+h3{font-size:1.07rem;font-weight:600;line-height:1.4}
+.role p,.card p{margin-top:.35rem}
+.role+.role,.exp-card .role+.role{margin-top:1.2rem}
+.stack{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+.shot{display:block;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:#fff;line-height:0;margin-top:.3rem}
+.shot img{width:100%;height:auto}
+.card .body{grid-column:2}
+.card .links{margin-top:.5rem;font-size:.97rem}
+@media(max-width:800px){.exp-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.card,.edu{grid-template-columns:1fr;row-gap:.75rem}.card .body{grid-column:1}}
+.card.edgar-drop-target,.exp-card.edgar-drop-target{background:var(--blue-tint)}
+.card.edgar-drop-hit,.exp-card.edgar-drop-hit{transform:scale(1.01)}
+
+.honors{list-style:none;margin-top:.5rem}
+.honors li{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:1.75rem;padding:.55rem 0}
+.honors time{color:var(--muted);font-variant-numeric:tabular-nums}
+.honors .by{color:var(--muted)}
+@media(max-width:640px){.honors li{grid-template-columns:1fr}}
+
+#contact p{max-width:62ch;margin-top:1rem}
+footer{padding-block:3rem 6rem;font-size:.9rem;color:var(--muted)}
+
+.chat-overlay{position:fixed;inset:0;background:rgba(5,8,14,.45);opacity:0;pointer-events:none;z-index:199;transition:opacity .3s}
+.chat-overlay.open{opacity:1;pointer-events:auto}
+.chat-panel{position:fixed;top:0;right:0;bottom:0;width:400px;background:var(--card-bg);border-left:1px solid var(--border);z-index:200;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}
+.chat-panel.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.chat-panel-header{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.25rem;border-bottom:1px solid var(--border)}
+.chat-panel-h-left{display:flex;align-items:center;gap:10px;font-weight:600}
+.chat-panel-h-left img{width:30px;height:30px}
+.chat-header-close{width:34px;height:34px;border:0;background:var(--tag-bg);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.chat-header-close svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round}
+.chat-messages{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1.25rem 1.25rem .5rem;display:flex;flex-direction:column;gap:.75rem}
+.msg{max-width:88%;display:flex;flex-direction:column}
+.msg-user{align-self:flex-end;align-items:flex-end}
+.msg-assistant{align-self:flex-start}
+.msg-content{font-size:.97rem;line-height:1.55;padding:.6rem .95rem;border-radius:10px;overflow-wrap:anywhere}
+.msg-user .msg-content{background:var(--text);color:var(--bg)}
+.msg-assistant .msg-content{background:var(--tag-bg)}
+.msg-content a{color:var(--blue)}
+.msg-sources{font-size:.82rem;color:var(--muted)}
+.chat-suggestions{display:flex;gap:6px;padding:0 1.25rem .85rem;flex-wrap:wrap}
+.suggestion{font:500 .88rem 'Barlow',sans-serif;padding:.4rem .75rem;border:1px solid var(--border);border-radius:16px;background:transparent;color:var(--text);cursor:pointer}
+.suggestion:hover{border-color:var(--text)}
+.chat-input-wrap{display:flex;gap:8px;padding:.85rem 1.25rem;border-top:1px solid var(--border)}
+.chat-input-wrap input{flex:1;min-width:0;font:400 1rem 'Barlow',sans-serif;padding:.55rem .85rem;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);caret-color:var(--orange)}
+.chat-input-wrap input::placeholder{color:var(--muted)}
+.chat-input-wrap button{width:42px;border-radius:6px;border:0;background:var(--text);color:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-input-wrap button:disabled{opacity:.4;cursor:default}
+.chat-typing{display:flex;gap:4px}
+.chat-typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:chatPulse 1.2s ease-in-out infinite}
+.chat-typing span:nth-child(2){animation-delay:.2s}.chat-typing span:nth-child(3){animation-delay:.4s}
+.pipeline{margin-top:.6rem;border-top:1px solid var(--border);padding-top:.55rem;min-width:220px}
+.pipeline-title{font-size:.85rem;font-weight:600;margin-bottom:.4rem}
+.pipeline-steps{display:grid;gap:.3rem}
+.pipeline-row{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:.45rem;font-size:.85rem}
+.pipeline-dot{width:7px;height:7px;border-radius:50%;background:var(--border-mid)}
+.pipeline-row.active .pipeline-dot{background:var(--orange);animation:chatPulse 1.2s ease-in-out infinite}
+.pipeline-row.done .pipeline-dot{background:#1F9D55}
+.pipeline-row.failed .pipeline-dot{background:#D93636}
+.pipeline-meta{font-size:.78rem;color:var(--muted);white-space:nowrap}
+@keyframes chatPulse{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.chat-fab{position:fixed;bottom:1rem;right:1rem;z-index:201;border:0;background:transparent;cursor:pointer;padding:0;width:clamp(58px,8vw,84px);line-height:0;touch-action:none;user-select:none;--drag-x:0px;--drag-y:0px;--fab-scale:1;transform:translate3d(var(--drag-x),var(--drag-y),0) scale(var(--fab-scale));transition:transform .25s ease;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.chat-fab:hover{--fab-scale:1.08}
+.chat-fab.dragging{cursor:grabbing;transition:none}
+.edgar-gif{width:100%;height:auto;pointer-events:none}
+@media(max-width:640px){.chat-panel{width:100%}.chat-fab{width:56px;bottom:.6rem;right:.6rem}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.nav-in,.chat-fab,.chat-panel,.chat-overlay{display:none!important}}
+</style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfilePage",
+   "@id": "https://sommer-lukas.github.io/de/#page",
+   "url": "https://sommer-lukas.github.io/de/",
+   "name": "Lukas Sommer | Machine Learning & autonomes Fahren, Nürnberg",
+   "description": "Dualer Informatikstudent an der TH Nürnberg und bei Nokia. Machine Learning für Testauswahl, autonomes Fahren in der Formula Student und Projekte wie Stateflow.",
+   "inLanguage": "de",
+   "dateModified": "2026-12-25",
+   "mainEntity": {
+    "@id": "https://sommer-lukas.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://sommer-lukas.github.io/#person",
+   "name": "Lukas Sommer",
+   "givenName": "Lukas",
+   "familyName": "Sommer",
+   "url": "https://sommer-lukas.github.io/",
+   "image": "https://sommer-lukas.github.io/assets/img/lukas-sommer.jpg",
+   "email": "mailto:lukassommer810@gmail.com",
+   "description": "Dualer Informatikstudent an der TH Nürnberg und bei Nokia. Machine Learning für Testauswahl, autonomes Fahren in der Formula Student und Projekte wie Stateflow.",
+   "jobTitle": "Dualer Student, ML & Software Engineering",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Nokia",
+    "url": "https://www.nokia.com/"
+   },
+   "memberOf": {
+    "@type": "Organization",
+    "name": "Strohm & Söhne",
+    "url": "https://strohmundsoehne.de/"
+   },
+   "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "TH Nürnberg",
+    "url": "https://www.th-nuernberg.de/"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Nürnberg",
+    "addressCountry": "DE"
+   },
+   "knowsLanguage": [
+    "de",
+    "en"
+   ],
+   "knowsAbout": [
+    "Machine Learning",
+    "Autonomous Driving",
+    "Anomaly Detection",
+    "Embedded Systems",
+    "Observability",
+    "Sensor Fusion",
+    "SLAM",
+    "ROS 2",
+    "Speech Recognition",
+    "Python",
+    "C++"
+   ],
+   "award": [
+    "2nd place, Speech-to-Speech Hackathon (Arduino, 2026)",
+    "Deutschlandstipendium (2026)",
+    "e-fellows.net scholarship (2025)"
+   ],
+   "sameAs": [
+    "https://github.com/Sommer-Lukas",
+    "https://www.linkedin.com/in/sommer-lukas/"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Stateflow",
+   "codeRepository": "https://github.com/Sommer-Lukas/ti-tutor",
+   "creator": {
+    "@id": "https://sommer-lukas.github.io/#person"
+   },
+   "url": "https://www.stateflow.top"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "ColonySearch",
+   "codeRepository": "https://github.com/Sommer-Lukas/ColonySearch",
+   "creator": {
+    "@id": "https://sommer-lukas.github.io/#person"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "OncoBoard.ai",
+   "codeRepository": "https://github.com/RaneemK-commits/OncoBoard.ai",
+   "contributor": {
+    "@id": "https://sommer-lukas.github.io/#person"
+   },
+   "url": "https://onco-board-ai.vercel.app"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Sonara",
+   "codeRepository": "https://github.com/RaneemK-commits/sonara",
+   "contributor": {
+    "@id": "https://sommer-lukas.github.io/#person"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<nav aria-label="Sprache und Farbschema">
+  <div class="wrap nav-in">
+    <div class="lang-toggle">
+      <a class="lang-btn" href="/" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a class="lang-btn" href="/de/" hreflang="de" lang="de" aria-current="page" aria-label="Deutsch">DE</a>
+    </div>
+    <button type="button" class="theme-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Farbschema wechseln"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</nav>
+
+<header class="wrap intro">
+  <div>
+    <h1>Lukas Sommer</h1>
+    <p>Ich studiere dual Informatik an der TH Nürnberg und bei Nokia, wo ich an Machine Learning für die Testauswahl arbeite. Außerdem leite ich das autonome Fahren bei Strohm &amp; Söhne, unserem Formula-Student-Team.</p>
+    <p>Im Januar 2027 beginne ich bei Nokia meine Bachelorarbeit zu erklärbarer Anomalieerkennung für eingebettete Systeme.</p>
+    <div class="links">
+      <a href="mailto:lukassommer810@gmail.com">E-Mail</a>
+      <a href="/Lukas-Sommer-CV.pdf" target="_blank" rel="noopener">Lebenslauf</a>
+      <a href="https://github.com/Sommer-Lukas" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/sommer-lukas/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <img src="/assets/img/portrait.webp" alt="Lukas Sommer" width="640" height="640" fetchpriority="high">
+</header>
+
+<main class="wrap">
+  <section id="experience">
+    <span id="skills"></span>
+    <h2>Erfahrung</h2>
+      <div class="exp-grid">
+      <article class="exp-card">
+        <div><div class="exp-org">Nokia</div><span class="meta">Nürnberg · seit 09/2024</span></div>
+        <div>
+          <div class="role">
+            <h3 class="role-title">Dualer Student, ML &amp; Software Engineering</h3>
+            <span class="meta"><time datetime="2024-09">09/2024</time> — heute</span>
+            <p>Ich habe eine automatisierte Testauswahl in Jenkins gebaut: XGBoost-Fehlervorhersage, ein BERT/GRU-Hybrid-Logklassifikator und ein MILP-Optimierer, der entscheidet, welche Tests laufen. Außerdem eine End-to-End-Observability-Pipeline mit OpenTelemetry, Telegraf, mtail, Prometheus und Grafana.</p>
+          </div>
+          <div class="role">
+            <h3 class="role-title">Als Nächstes: Bachelorarbeit im Embedded Machine Learning</h3>
+            <span class="meta">ab 01/2027</span>
+            <p>Adaptive und erklärbare Anomalieerkennung für ressourcenbeschränkte eingebettete Systeme, mit Telemetrie-Pipeline und ressourceneffizienter Inferenz-Engine.</p>
+          </div>
+          <p class="stack">Python · XGBoost · BERT/GRU · MILP · Jenkins · OpenTelemetry · Prometheus · Grafana</p>
+        </div>
+      </article>
+      <article class="exp-card">
+        <div><div class="exp-org"><a href="https://strohmundsoehne.de/" target="_blank" rel="noopener">Strohm &amp; Söhne</a></div><span class="meta">Formula Student · seit 02/2025</span></div>
+        <div>
+          <div class="role">
+            <h3 class="role-title">Technical Lead, Autonomous Driving</h3>
+            <span class="meta"><time datetime="2026-08">08/2026</time> — heute</span>
+            <p>Ich verantworte die technische Leitung von mehr als 10 studentischen Ingenieur:innen: Systemarchitektur, Entwicklungsfahrpläne und Integration über die Subsysteme hinweg.</p>
+          </div>
+          <div class="role">
+            <h3 class="role-title">Autonomous Driving Engineer</h3>
+            <span class="meta"><time datetime="2025-02">02/2025</time> — heute</span>
+            <p>Autonomer Trackdrive mit MPCC-basierter Echtzeit-Trajektorienregelung und Zustandsschätzung, eine Perception-Pipeline aus Kamera und LiDAR sowie synthetische BlenderProc-Datensätze zur Objekterkennung.</p>
+          </div>
+          <p class="stack">C++ · ROS 2 · MPCC · SLAM · Sensor Fusion · BlenderProc</p>
+        </div>
+      </article>
+      <article class="exp-card">
+        <div><div class="exp-org">TH Nürnberg</div><span class="meta">seit 10/2025</span></div>
+        <div>
+          <div class="role">
+            <h3 class="role-title">Tutor für Theoretische Informatik und Computerarchitektur</h3>
+            <span class="meta">10/2025 — 09/2027</span>
+            <p>Wöchentliche Tutorien, Übungen und Probeklausuren. Aus dem Tutoriumsmaterial ist Stateflow entstanden (unten).</p>
+          </div>
+          <p class="stack">Lehre · Theorie · Computerarchitektur</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Ausbildung</h2>
+    <article class="edu">
+      <div><div class="exp-org">TH Nürnberg</div><span class="meta">Nürnberg</span></div>
+      <div>
+      <h3 class="role-title">B.Sc. Informatik, Vertiefung Machine Learning</h3>
+            <span class="meta">10/2024 — 10/2027 (voraussichtlich) · aktuelle Note 2,0</span>
+            <p>Ein duales Studium, verbunden mit den Praxisphasen bei Nokia. Voraussichtlicher Abschluss ein Semester unter der Regelstudienzeit.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects">
+    <h2>Projekte</h2>
+    <p class="hint">Zieh den Igel auf ein Projekt oder eine Station, um danach zu fragen.</p>
+      <article class="card">
+        <a class="shot" href="https://www.stateflow.top" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/stateflow.webp" alt="Stateflow simuliert einen NFA Schritt für Schritt" width="1440" height="645" loading="lazy"></a>
+        <div class="body">
+          <h3 class="card-title">Stateflow</h3>
+          <span class="meta">2026 — heute</span>
+          <p>DFA, NFA, PDA und Turingmaschinen im Browser bauen und simulieren, mit Schritt-für-Schritt-Ausführung, Batch-Tests und struktureller Validierung. Entstanden aus meinen Tutorien.</p>
+          <p class="stack">Vue.js · TypeScript · Azure · GitHub Actions</p>
+          <div class="links"><a href="https://www.stateflow.top" target="_blank" rel="noopener">Live-Demo</a><a href="https://github.com/Sommer-Lukas/ti-tutor" target="_blank" rel="noopener">Quellcode</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="https://onco-board-ai.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/oncoboard.webp" alt="OncoBoard.ai mit einem Radiologiebericht zu einem Demofall" width="1440" height="645" loading="lazy"></a>
+        <div class="body">
+          <h3 class="card-title">OncoBoard.ai</h3>
+          <span class="meta">2026 · Lablab.ai-Hackathon, Teamprojekt</span>
+          <p>Ein Prototyp, der Tumorboard-Fälle mit einer Agenten-Pipeline für Radiologie, Pathologie, Leitlinienabgleich und Studiensuche vorbereitet, dazu ein RAG-Chat zum Fall. Ziel war, die Vorbereitung von 8 Stunden auf 8 Minuten zu verkürzen.</p>
+          <p class="stack">Python · FastAPI · Vue.js · PostgreSQL · Vercel</p>
+          <div class="links"><a href="https://onco-board-ai.vercel.app" target="_blank" rel="noopener">Live-Demo</a><a href="https://github.com/RaneemK-commits/OncoBoard.ai" target="_blank" rel="noopener">Quellcode</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="https://github.com/Sommer-Lukas/ColonySearch" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/img/colonysearch.webp" alt="Ergebnisseite von ColonySearch" width="1440" height="645" loading="lazy"></a>
+        <div class="body">
+          <h3 class="card-title">ColonySearch</h3>
+          <span class="meta">2026 · Kursprojekt, Bionic Computation</span>
+          <p>Eine verteilte Suchmaschine ohne zentralen Index. Jeder Knoten hält seinen eigenen, und Anfragen folgen den Pheromonspuren früherer erfolgreicher Suchen.</p>
+          <p class="stack">Python · SQLite FTS5 · NetworkX · Flask</p>
+          <div class="links"><a href="https://github.com/Sommer-Lukas/ColonySearch" target="_blank" rel="noopener">Quellcode</a></div>
+        </div>
+      </article>
+      <article class="card">
+        
+        <div class="body">
+          <h3 class="card-title">Sonara</h3>
+          <span class="meta">11/2026 · Teamprojekt, 2. Platz beim Speech-to-Speech-Hackathon</span>
+          <p>Offline-Spracherkennung für Menschen mit Sprachbeeinträchtigung. Sie gleicht wenige Beispielaufnahmen eines Satzes ab und spricht ihn in klarem Englisch aus, ohne dass Audio das Board verlässt.</p>
+          <p class="stack">Python · MFCC · DTW · FastAPI · Arduino UNO Q</p>
+          <div class="links"><a href="https://github.com/RaneemK-commits/sonara" target="_blank" rel="noopener">Quellcode</a></div>
+        </div>
+      </article>
+      <article class="card">
+        
+        <div class="body">
+          <h3 class="card-title">Resonance</h3>
+          <span class="meta">08/2026 — heute</span>
+          <p>Ein VR-Gesprächssimulator, entstanden mit dem Institut für Angewandte Informatik und dem Institut für E-Beratung der TH Nürnberg, mit bidirektionalem Audio und emotionsgesteuerter Gesichtsanimation.</p>
+          <p class="stack">Unreal Engine · Audio Streaming · Local GPU Inference</p>
+          
+        </div>
+      </article>
+  </section>
+
+  <section id="honors">
+    <h2>Auszeichnungen</h2>
+    <ul class="honors">
+      <li><time datetime="2026-11">11/2026</time><div>2. Platz, Speech-to-Speech-Hackathon <span class="by">· Arduino</span></div></li>
+      <li><time datetime="2026-10">10/2026</time><div>Deutschlandstipendium <span class="by">· ING / TH Nürnberg</span></div></li>
+      <li><time datetime="2026-09">09/2026</time><div>Vortrag auf einer Studierendenkonferenz <span class="by">· <a href="https://www.uni-goettingen.de/de/stufo+2026/700648.html" target="_blank" rel="noopener">Stufo Göttingen</a></span></div></li>
+      <li><time datetime="2025-11">11/2025</time><div>e-fellows.net-Stipendium <span class="by">· e-fellows.net</span></div></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Kontakt</h2>
+    <p>Ich lebe in Nürnberg und spreche Deutsch und Englisch. Am besten erreichst du mich unter <a href="mailto:lukassommer810@gmail.com">lukassommer810@gmail.com</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap"><a href="https://github.com/Sommer-Lukas/sommer-lukas.github.io" target="_blank" rel="noopener">Quellcode dieser Seite</a></footer>
+
+<!-- Chat widget -->
+<div class="chat-overlay" id="chat-overlay"></div>
+<div class="chat-panel" id="chat-panel" role="dialog" aria-modal="true" aria-label="Chat mit Edgar" inert>
+  <div class="chat-panel-header">
+    <div class="chat-panel-h-left">
+      <img src="/Hedgehog_Animated.gif" alt="">
+      Edgar · Chat
+    </div>
+    <button class="chat-header-close" id="chat-header-close" aria-label="Chat schließen">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+  <div class="chat-suggestions" id="chat-suggestions"></div>
+  <div class="chat-input-wrap">
+    <input type="text" id="chat-input" placeholder="Ask about my work…" aria-label="Deine Frage" autocomplete="off">
+    <button id="chat-send" aria-label="Senden">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+    </button>
+  </div>
+</div>
+<button class="chat-fab" id="chat-fab" aria-label="Chat mit Edgar">
+  <img src="/Hedgehog_Animated.gif" alt="Edgar the hedgehog" class="edgar-gif" draggable="false">
+</button>
+<script>
+function read(k){try{return localStorage.getItem(k)}catch{return null}}
+function setTheme(t,save){
+  document.documentElement.dataset.theme=t;
+  if(save){try{localStorage.setItem('theme',t)}catch{}}
+  const btn=document.getElementById('theme-btn');
+  btn.querySelector('.icon-sun').style.display=t==='dark'?'':'none';
+  btn.querySelector('.icon-moon').style.display=t==='light'?'':'none';
+}
+function toggleTheme(){
+  setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
+}
+setTheme(read('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+
+/* --- Chat Widget --- */
+const CHAT_API = 'https://portfolio-rag.lukassommer810.workers.dev/api/chat';
+const CHAT_PROGRESS_API = CHAT_API.replace(/\/chat$/, '/chat/progress');
+
+const chatHistory = [];
+const isGerman = () => document.documentElement.lang === 'de';
+let sending = false;
+
+const escapeHtml = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+async function getBotResponse(msg, runId) {
+  let plain = '';
+  try {
+    const res = await fetch(CHAT_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg, runId, history: chatHistory.slice(-6) })
+    });
+    if (!res.ok) throw new Error('Status ' + res.status);
+    const data = await res.json();
+    let text = data.answer || data.response || data.reply || data.message || data.text;
+    if (text && data.answer) plain = String(text).replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '');
+    if (text && Array.isArray(data.sources) && data.sources.length) {
+      const links = data.sources
+        .filter(s => s.url)
+        .map(s => '<a href="' + escapeHtml(s.url) + '">' + escapeHtml(s.title || s.url) + '</a>')
+        .join(' &middot; ');
+      if (links) text += '<br><br><span class="msg-sources">Sources: ' + links + '</span>';
+    }
+    return { html: text || JSON.stringify(data), plain };
+  } catch {
+    return { html: isGerman() ? 'Edgar ist gerade nicht erreichbar. Bitte versuch es gleich noch einmal.' : "Sorry, couldn't reach the backend. Try again in a moment.", plain: '' };
+  }
+}
+
+(function(){
+  const fab=document.getElementById('chat-fab');
+  const fabImg=fab.querySelector('.edgar-gif');
+  const panel=document.getElementById('chat-panel');
+  const overlay=document.getElementById('chat-overlay');
+  const container=document.getElementById('chat-messages');
+  const input=document.getElementById('chat-input');
+  const sendBtn=document.getElementById('chat-send');
+  const suggestionsEl=document.getElementById('chat-suggestions');
+
+  const dragState={pointerId:null,startX:0,startY:0,dragging:false,suppressClick:false,target:null};
+  const dragThreshold=4;
+
+  let isOpen=false;
+  const calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const STILL='/assets/img/edgar-still.webp';
+  const setStill=()=>document.querySelectorAll('.edgar-gif,.chat-panel-h-left img').forEach(i=>{i.src=calm.matches?STILL:'/Hedgehog_Animated.gif'});
+  calm.addEventListener('change',setStill);setStill();
+  let activeProgress=null;
+  const pipelineSteps=[
+    ['guard','Guard input'],
+    ['rewrite','Rewrite query'],
+    ['retrieve','Retrieve context'],
+    ['generate','Generate answer'],
+    ['critic','Verify answer']
+  ];
+
+  function greetingText(){
+    const de=isGerman();
+    return de
+      ? "Hey, ich bin Edgar \u2014 Lukass Hedgehog-in-Residence. Ich kenne seine Projekte, seine Arbeit bei Nokia, Formula Student und alles, was er baut. Einfach ein Thema nennen."
+      : "Hey, I'm Edgar \u2014 Lukas's hedgehog-in-residence. I've got the full picture on his projects, his work at Nokia, Formula Student, and everything he builds. Plug me in and point me at a topic.";
+  }
+
+  function ensureGreeting(){
+    const existing=container.querySelector('[data-greeting]');
+    if(existing){
+      const text=greetingText();
+      if(existing.querySelector('.msg-content')?.textContent!==text)
+        existing.querySelector('.msg-content').textContent=text;
+      return;
+    }
+    if(!container.children.length){
+      addMessage(greetingText(),'assistant');
+      const last=container.lastElementChild;
+      if(last)last.setAttribute('data-greeting','');
+    }
+  }
+
+  function toggleChat(){
+    isOpen=!isOpen;
+    panel.classList.toggle('open',isOpen);
+    panel.inert=!isOpen;
+    document.querySelectorAll('body>nav,body>header,body>main,body>footer').forEach(el=>{el.inert=isOpen});
+    overlay.classList.toggle('open',isOpen);
+    fab.style.display=isOpen?'none':'';
+    document.body.style.overflow=isOpen?'hidden':'';
+    if(!isOpen&&activeProgress)activeProgress.close();
+    if(isOpen){
+      ensureGreeting();
+      container.scrollTop=container.scrollHeight;
+      setTimeout(()=>input.focus(),300);
+    }else{
+      setTimeout(()=>fab.focus({preventScroll:true}),0);
+    }
+  }
+
+  function clearTarget(){
+    if(dragState.target){
+      dragState.target.classList.remove('edgar-drop-target');
+      dragState.target=null;
+    }
+  }
+
+  function visibleText(el){
+    if(!el)return'';
+    const text=el.innerText||el.textContent||'';
+    return text.replace(/\s+/g,' ').trim();
+  }
+
+  function cardPrompt(card){
+    if(card.matches('article.card')){
+      const title=visibleText(card.querySelector('.card-title'));
+      if(!title||/^(Next project|Nächstes Projekt)\b/i.test(title))return'';
+      return isGerman()?'Erzähl mir von Lukas\u2019 Projekt '+title+'.':"Tell me about Lukas's project "+title+'.';
+    }
+    if(card.matches('article.exp-card')){
+      const org=visibleText(card.querySelector('.exp-org'));
+      const role=visibleText(card.querySelector('.role-title'));
+      if(!org||!role)return'';
+      return isGerman()?'Erzähl mir von Lukas\u2019 Arbeit bei '+org+' als '+role+'.':"Tell me about Lukas's work experience at "+org+" as "+role+'.';
+    }
+    return'';
+  }
+
+  function setFabOffset(x,y){
+    fab.style.setProperty('--drag-x',x+'px');
+    fab.style.setProperty('--drag-y',y+'px');
+  }
+
+  function setFabMode(isDragging){
+    fab.classList.toggle('dragging',isDragging);
+    fabImg.src=calm.matches?STILL:isDragging?'/Hedgehog_Animated_struggling.gif':'/Hedgehog_Animated.gif';
+  }
+
+  function syncTarget(x,y){
+    const target=document.elementsFromPoint(x,y)
+      .map(el=>el.closest('article.card, article.exp-card'))
+      .find(Boolean);
+    if(target===dragState.target)return;
+    clearTarget();
+    if(target){
+      dragState.target=target;
+      dragState.target.classList.add('edgar-drop-target');
+    }
+  }
+
+  function finishDrag(commit){
+    if(dragState.pointerId===null)return;
+    const dragging=dragState.dragging;
+    const pointerId=dragState.pointerId;
+    const hitTarget=dragState.target;
+    dragState.pointerId=null;
+    if(fab.hasPointerCapture(pointerId)){
+      fab.releasePointerCapture(pointerId);
+    }
+    dragState.dragging=false;
+    setFabMode(false);
+    setFabOffset(0,0);
+    if(dragging&&commit&&hitTarget){
+      hitTarget.classList.add('edgar-drop-hit');
+      setTimeout(()=>hitTarget.classList.remove('edgar-drop-hit'),180);
+      const prompt=cardPrompt(hitTarget);
+      if(prompt){
+        if(!isOpen)toggleChat();
+        input.value=prompt;
+        sendMessage();
+      }
+    }
+    clearTarget();
+    if(dragging){
+      dragState.suppressClick=true;
+      setTimeout(()=>{dragState.suppressClick=false},350);
+    }
+  }
+
+  fab.addEventListener('pointerdown',e=>{
+    if(e.button!==0||dragState.pointerId!==null)return;
+    dragState.pointerId=e.pointerId;
+    dragState.startX=e.clientX;
+    dragState.startY=e.clientY;
+    dragState.dragging=false;
+    dragState.target=null;
+    fab.setPointerCapture(e.pointerId);
+  });
+
+  fab.addEventListener('pointermove',e=>{
+    if(e.pointerId!==dragState.pointerId)return;
+    const dx=e.clientX-dragState.startX;
+    const dy=e.clientY-dragState.startY;
+    if(!dragState.dragging&&Math.hypot(dx,dy)<dragThreshold)return;
+    if(!dragState.dragging){
+      dragState.dragging=true;
+      setFabMode(true);
+    }
+    setFabOffset(dx,dy);
+    syncTarget(e.clientX,e.clientY);
+  });
+
+  fab.addEventListener('pointerup',e=>{if(e.pointerId===dragState.pointerId)finishDrag(true)});
+  fab.addEventListener('pointercancel',e=>{if(e.pointerId===dragState.pointerId)finishDrag(false)});
+  fab.addEventListener('lostpointercapture',e=>{if(e.pointerId===dragState.pointerId)finishDrag(false)});
+  fab.addEventListener('click',e=>{
+    if(!dragState.suppressClick)return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    dragState.suppressClick=false;
+  });
+
+  fab.addEventListener('click',toggleChat);
+  document.getElementById('chat-header-close').addEventListener('click',()=>{if(isOpen)toggleChat()});
+  overlay.addEventListener('click',toggleChat);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)toggleChat()});
+
+  const suggestionsEn=['What projects have you built?','Tell me about Nokia','What are your skills?'];
+  const suggestionsDe=['Welche Projekte hast du gebaut?','Erzähl mir von Nokia','Was sind deine Fähigkeiten?'];
+
+  function rebuildSuggestions(){
+    const de=isGerman();
+    const items=de?suggestionsDe:suggestionsEn;
+    suggestionsEl.innerHTML='';
+    items.forEach(s=>{
+      const btn=document.createElement('button');
+      btn.className='suggestion';
+      btn.textContent=s;
+      btn.addEventListener('click',()=>{input.value=s;sendMessage()});
+      suggestionsEl.appendChild(btn);
+    });
+    input.placeholder=de?'Frag nach meiner Arbeit…':'Ask about my work…';
+    if(isOpen)ensureGreeting();
+  }
+
+  function safeMarkup(html){
+    const keep=['BR','B','STRONG','EM','I','CODE','SPAN','A','UL','OL','LI','P'];
+    const copy=(from,to)=>from.childNodes.forEach(n=>{
+      if(n.nodeType===3){to.appendChild(document.createTextNode(n.textContent));return}
+      if(n.nodeType!==1||['SCRIPT','STYLE'].includes(n.tagName))return;
+      if(!keep.includes(n.tagName)){copy(n,to);return}
+      const el=document.createElement(n.tagName);
+      if(n.tagName==='A'){
+        const href=n.getAttribute('href')||'';
+        if(/^(https?:|mailto:|#)/i.test(href)){el.href=href;el.target='_blank';el.rel='noopener'}
+      }
+      if(n.className==='msg-sources')el.className='msg-sources';
+      copy(n,el);to.appendChild(el);
+    });
+    const out=document.createDocumentFragment();
+    copy(new DOMParser().parseFromString(String(html),'text/html').body,out);
+    return out;
+  }
+
+  function addMessage(text,role){
+    const msg=document.createElement('div');
+    msg.className='msg msg-'+role;
+    const bubble=document.createElement('div');
+    bubble.className='msg-content';
+    if (role==='assistant') {bubble.appendChild(safeMarkup(text))}
+    else {bubble.textContent=text}
+    msg.appendChild(bubble);
+    container.appendChild(msg);
+    container.scrollTop=container.scrollHeight;
+  }
+
+  function pipelineMeta(step,meta){
+    if(!meta)return '';
+    if(step==='rewrite'&&typeof meta.queries==='number')return meta.queries+' search queries';
+    if(step==='retrieve'&&typeof meta.matchCount==='number')return meta.matchCount+' passages \u00b7 '+(meta.reranked?'hybrid + rerank':'hybrid');
+    if(step==='generate'&&typeof meta.retryCount==='number')return 'retry '+meta.retryCount;
+    if(step==='critic'&&typeof meta.approved==='boolean')return meta.approved?'verification passed':'verification failed';
+    return '';
+  }
+
+  function renderPipeline(state){
+    state.stepsEl.innerHTML='';
+    pipelineSteps.forEach(([key,label])=>{
+      const item=state.steps[key]||{status:'pending',meta:''};
+      const row=document.createElement('div');
+      row.className='pipeline-row '+item.status;
+      row.innerHTML='<span class="pipeline-dot"></span><span class="pipeline-label"></span><span class="pipeline-meta"></span>';
+      row.querySelector('.pipeline-label').textContent=label;
+      row.querySelector('.pipeline-meta').textContent=item.meta||'';
+      state.stepsEl.appendChild(row);
+    });
+  }
+
+  function showTyping(){
+    const el=document.createElement('div');
+    el.className='msg msg-assistant';
+    el.id='chat-typing';
+    el.innerHTML='<div class="msg-content"><div class="chat-typing"><span></span><span></span><span></span></div><div class="pipeline"><div class="pipeline-title">Pipeline</div><div class="pipeline-steps"></div></div></div>';
+    container.appendChild(el);
+    container.scrollTop=container.scrollHeight;
+    const stepsEl=el.querySelector('.pipeline-steps');
+    const state={el,stepsEl,es:null,steps:{}};
+    pipelineSteps.forEach(([key])=>{state.steps[key]={status:'pending',meta:''}});
+    renderPipeline(state);
+    return state;
+  }
+
+  function hideTyping(){
+    const el=document.getElementById('chat-typing');
+    if(el)el.remove();
+  }
+
+  function openPipeline(runId,state){
+    const es=new EventSource(CHAT_PROGRESS_API+'?runId='+encodeURIComponent(runId));
+    state.es=es;
+    state.close=()=>{if(state.es){state.es.close();state.es=null}if(activeProgress===state)activeProgress=null};
+    es.addEventListener('pipeline',event=>{
+      const data=JSON.parse(event.data);
+      const item=state.steps[data.step];
+      if(!item)return;
+      item.status=data.status==='started'?'active':data.status==='completed'?'done':data.status==='failed'?'failed':'active';
+      item.meta=pipelineMeta(data.step,data.meta);
+      renderPipeline(state);
+      const done=data.status==='failed'||
+        (data.step==='retrieve'&&data.status==='completed'&&data.meta?.final===true)||
+        (data.step==='critic'&&data.status==='completed'&&data.meta?.final===true);
+      if(done)state.close();
+    });
+    es.onerror=()=>state.close();
+    return state;
+  }
+
+  async function sendMessage(){
+    const text=input.value.trim();
+    if(!text||sending)return;
+    sending=true;
+    const runId=crypto.randomUUID();
+    input.value='';
+    addMessage(text,'user');
+    sendBtn.disabled=true;
+    const progress=openPipeline(runId,showTyping());
+    activeProgress=progress;
+    const reply=await getBotResponse(text,runId);
+    progress.close();
+    hideTyping();
+    addMessage(reply.html,'assistant');
+    if(reply.plain){chatHistory.push({role:'user',content:text},{role:'assistant',content:reply.plain});if(chatHistory.length>12)chatHistory.splice(0,chatHistory.length-12)}
+    sendBtn.disabled=false;
+    sending=false;
+  }
+
+  sendBtn.addEventListener('click',sendMessage);
+  input.addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});
+
+  rebuildSuggestions();
+})();
+
+</script>
+</body>
+</html>
